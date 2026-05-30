@@ -1,0 +1,16 @@
+project: runs/model_compare
+data: data/yolo/voc2007_full.yaml
+models:
+  - yolo11n.pt
+  - yolo11s.pt
+  - yolo11m.pt
+common:
+  imgsz: 640
+  epochs: 100
+  batch: 16
+  optimizer: auto
+  lr0: 0.01
+  seed: 42
+  workers: 8
+  patience: 30
+  exist_ok: true

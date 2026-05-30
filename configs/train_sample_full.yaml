@@ -1,0 +1,13 @@
+name: sample_full_yolo11n
+model: yolo11n.pt
+data: data/yolo/voc2007_full.yaml
+project: runs/sample_size
+imgsz: 640
+epochs: 100
+batch: 16
+optimizer: auto
+lr0: 0.01
+seed: 42
+workers: 8
+patience: 30
+exist_ok: true

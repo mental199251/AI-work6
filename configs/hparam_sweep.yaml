@@ -1,0 +1,16 @@
+project: runs/hparam_search
+base:
+  model: yolo11n.pt
+  data: data/yolo/voc2007_small400.yaml
+  imgsz: 640
+  seed: 42
+  workers: 8
+  patience: 30
+  exist_ok: true
+grid:
+  epochs: [80, 100, 150]
+  batch: [8, 16]
+  lr0: [0.005, 0.01, 0.02]
+  optimizer: [SGD, AdamW]
+# 默认只跑前 max_trials 组，避免服务器训练量失控；可在命令行覆盖。
+max_trials: 6

@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Data and training artifacts
+data/raw/
+data/yolo/images/
+data/yolo/labels/
+runs/
+*.pt
+*.onnx
+*.engine
+
+# Generated outputs
+outputs/tables/*.csv
+outputs/tables/*.json
+outputs/figures/*.png
+outputs/predictions/*
+outputs/report_assets/*
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/
