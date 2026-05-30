@@ -95,7 +95,9 @@ def convert_split(voc_dir: Path, out_dir: Path, split_name: str, copy_images: bo
         yolo_lines, counts = parse_xml(src_xml, keep_difficult=keep_difficult)
         dst_label.write_text("\n".join(yolo_lines) + ("\n" if yolo_lines else ""), encoding="utf-8")
         link_or_copy(src_img, dst_img, copy_images=copy_images)
-        split_lines.append(str(dst_img.resolve()))
+        # 注意：dst_img 是指向 raw 的软链接，不能用 .resolve()（会穿透到 raw 路径，
+        # 导致 dataset_check / YOLO 无法由 images 路径映射到 labels）。
+        split_lines.append(str(dst_img.absolute()))
         class_counter.update(counts)
         if not yolo_lines:
             empty_labels += 1
